@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin. | Personal Portfolio Website</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI & social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#080808',
+                        cardBg: '#262626',
+                        accent: '#ff004f',
+                        accentMuted: '#b54769',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Styles & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff004f;
+        }
+
+        /* Header & Hero Parallax Aesthetic */
+        #header {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #080808;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Studio Radial Glow behind Portrait */
+        .hero-glow {
+            position: absolute;
+            right: 5%;
+            top: 15%;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(255, 0, 79, 0.14) 0%, rgba(38, 38, 38, 0.25) 45%, rgba(8, 8, 8, 0) 75%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navigation Link Animated Bottom Underline */
+        .nav-link {
+            position: relative;
+            display: inline-block;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            padding-bottom: 4px;
+        }
+
+        .nav-link::after {
+            content: '';
+            width: 0;
+            height: 3px;
+            background: #ff004f;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: width 0.5s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active-nav::after {
+            width: 100%;
+        }
+
+        /* Mobile Side Drawer Navigation */
+        @media only screen and (max-width: 768px) {
+            .mobile-drawer {
+                background: #ff004f;
+                position: fixed;
+                top: 0;
+                right: -200px;
+                width: 200px;
+                height: 100vh;
+                padding-top: 65px;
+                z-index: 100;
+                transition: right 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+                box-shadow: -8px 0 25px rgba(0, 0, 0, 0.6);
+            }
+
+            .mobile-drawer.open {
+                right: 0;
+            }
+
+            .mobile-drawer .nav-link::after {
+                background: #ffffff;
+            }
+        }
+
+        /* About Me Interactive Tabs */
+        .tab-links {
+            margin-right: 45px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            color: #ffffff;
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        .tab-links:last-child {
+            margin-right: 0;
+        }
+
+        .tab-links::after {
+            content: '';
+            width: 0;
+            height: 3px;
+            background: #ff004f;
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            transition: width 0.4s ease;
+        }
+
+        .tab-links.active-link::after {
+            width: 55%;
+        }
+
+        .tab-contents {
+            display: none;
+            animation: fadeInTab 0.4s ease forwards;
+        }
+
+        .tab-contents.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Service Cards Hover Elevation & Crimson Fill */
+        .service-card {
+            background: #262626;
+            padding: 40px;
+            border-radius: 12px;
+            transition: background 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .service-card:hover {
+            background: #ff004f;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 79, 0.25);
+        }
+
+        /* Portfolio Work Cards & Slide-Up Linear Gradient Overlay */
+        .work-card {
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            background: #1a1a1a;
+            aspect-ratio: 4 / 5;
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .work-layer {
+            width: 100%;
+            height: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
+            border-radius: 12px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 36px;
+            text-align: center;
+            transition: height 0.5s ease;
+        }
+
+        .work-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .work-card:hover .work-layer {
+            height: 100%;
+        }
+
+        /* Outlined "See more" Button */
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid #ff004f;
+            padding: 14px 48px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.45s ease, transform 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: #ff004f;
+        }
+
+        /* Solid Accent Button */
+        .btn-solid {
+            display: inline-block;
+            background: #ff004f;
+            border: 1px solid #ff004f;
+            padding: 14px 48px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.35s ease, transform 0.3s ease, box-shadow 0.35s ease;
+        }
+
+        .btn-solid:hover {
+            background: #e00045;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 0, 79, 0.35);
+        }
+
+        /* Social Icons Hover Lift */
+        .social-icon {
+            text-decoration: none;
+            font-size: 28px;
+            margin-right: 18px;
+            color: #ababab;
+            display: inline-block;
+            transition: transform 0.4s ease, color 0.4s ease;
+        }
+
+        .social-icon:hover {
+            color: #ff004f;
+            transform: translateY(-5px);
+        }
+
+        /* Hidden Extra Projects Animation */
+        .extra-project {
+            display: none;
+            animation: fadeInTab 0.5s ease forwards;
+        }
+
+        .extra-project.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-[#080808] text-white font-poppins antialiased">
+
+    <!-- ==================== 1. HEADER & HERO SECTION ==================== -->
+    <header id="header" class="flex flex-col justify-between">
+        <div class="hero-glow"></div>
+
+        <!-- Top Navigation Container -->
+        <div class="w-full max-w-[1280px] mx-auto px-[8%] pt-6 pb-4 relative z-20">
+            <nav class="flex items-center justify-between flex-wrap">
+                <!-- Brand Logo -->
+                <a href="#header" class="text-[36px] sm:text-[42px] font-bold tracking-tight text-white select-none">
+                    <span class="text-[#ff004f]">K</span>evin.
+                </a>
+
+                <!-- Desktop & Mobile Drawer Navigation Links -->
+                <ul id="sideMenu" class="mobile-drawer flex flex-col md:flex-row md:items-center md:static md:w-auto md:h-auto md:bg-transparent md:pt-0 md:shadow-none">
+                    <!-- Close Button (Mobile Only) -->
+                    <button type="button" aria-label="Close navigation menu" onclick="closeMenu()" class="md:hidden absolute top-6 left-6 text-white text-2xl focus:outline-none p-2">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <li class="my-4 mx-6 md:my-2 md:mx-5">
+                        <a href="#header" onclick="closeMenu()" class="nav-link">Home</a>
+                    </li>
+                    <li class="my-4 mx-6 md:my-2 md:mx-5">
+                        <a href="#about" onclick="closeMenu()" class="nav-link">About</a>
+                    </li>
+                    <li class="my-4 mx-6 md:my-2 md:mx-5">
+                        <a href="#services" onclick="closeMenu()" class="nav-link">Services</a>
+                    </li>
+                    <li class="my-4 mx-6 md:my-2 md:mx-5">
+                        <a href="#portfolio" onclick="closeMenu()" class="nav-link">Portfolio</a>
+                    </li>
+                    <li class="my-4 mx-6 md:my-2 md:mx-5">
+                        <a href="#contact" onclick="closeMenu()" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Hamburger Icon (Mobile Only) -->
+                <button type="button" aria-label="Open navigation menu" onclick="openMenu()" class="md:hidden text-white text-2xl focus:outline-none p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Hero Content Grid (Text Left, Portrait Right with Subtle Parallax) -->
+        <div class="w-full max-w-[1280px] mx-auto px-[8%] flex-1 flex flex-col lg:flex-row items-center justify-between relative z-10 pt-6 lg:pt-0">
+            <!-- Left Hero Text -->
+            <div id="heroText" class="w-full lg:w-[55%] text-left my-auto py-8 lg:py-0 transition-transform duration-150 ease-out">
+                <p class="text-[20px] sm:text-[26px] text-gray-200 font-normal tracking-wide mb-3">
+                    UI/UX Designer
+                </p>
+                <h1 class="text-[40px] sm:text-[56px] xl:text-[62px] font-bold leading-[1.18] text-white">
+                    Hi, I'm <span class="text-[#ff004f]">Murali krishna</span><br>
+                    From Chennai
+                </h1>
+            </div>
+
+            <!-- Right High-Contrast Studio Portrait -->
+            <div id="heroPortrait" class="w-full sm:w-[75%] lg:w-[45%] flex justify-center lg:justify-end self-end transition-transform duration-150 ease-out">
+                <div class="relative w-full max-w-[460px] flex items-end justify-center">
+                    <!-- Bottom Fade Gradient so the portrait blends seamlessly into the dark section below -->
+                    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-transparent z-10 pointer-events-none"></div>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. ABOUT ME SECTION ==================== -->
+    <section id="about" class="py-20 lg:py-24 bg-[#080808] text-[#ababab] relative z-20">
+        <div class="w-full max-w-[1280px] mx-auto px-[8%]">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-10 lg:gap-12">
+                <!-- Left Column: Rounded Portrait Card (35% on desktop) -->
+                <div class="w-full md:w-[35%]">
+                    <div class="bg-[#1b1b1b] rounded-[15px] overflow-hidden shadow-2xl border border-white/5">
+                    
+                    </div>
+                </div>
+
+                <!-- Right Column: Bio & Interactive Tabs (60% on desktop) -->
+                <div class="w-full md:w-[60%]">
+                    <h2 class="text-[42px] sm:text-[56px] font-semibold text-white leading-tight mb-4">
+                        About Me
+                    </h2>
+                    <p class="text-[15px] sm:text-[16px] leading-[1.75] text-[#ababab]">
+                       I am a 2nd year student pursuing a B.Tech in Computer Science and Engineering at SRM Institute of Science and Technology, Chennai. I have a strong passion for UI/UX design and web development, and I am constantly seeking opportunities to enhance my skills and contribute to innovative projects. My goal is to create user-friendly and visually appealing digital experiences that leave a lasting impact.
+                    </p>
+
+                    <!-- Tab Titles -->
+                    <div class="flex flex-wrap my-7">
+                        <button type="button" class="tab-links active-link" onclick="openTab('skills', this)">Skills</button>
+                        <button type="button" class="tab-links" onclick="openTab('experience', this)">Experience</button>
+                        <button type="button" class="tab-links" onclick="openTab('education', this)">Education</button>
+                    </div>
+
+                    <!-- Tab 1: Skills -->
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul class="space-y-4">
+                            <li class="text-[15px] text-gray-200">
+                                <span class="text-[#b54769] text-[14px] font-medium block mb-0.5">UI/UX</span>
+                                Designing Web/App interfaces
+                            </li>
+
+                            <li class="text-[15px] text-gray-200">
+                                <span class="text-[#b54769] text-[14px] font-medium block mb-0.5">Programming skills</span>
+                                Basic python , C++ , Sql
+                            </li>
+                        </ul>
+                    </div>
+
+                
+                    <!-- Tab 2: Education -->
+                    <div class="tab-contents" id="education">
+                        <ul class="space-y-4">
+                            <li class="text-[15px] text-gray-200">
+                                <span class="text-[#b54769] text-[14px] font-medium block mb-0.5">2025-current</span>
+                                SRM institute of Science and Technology,Chennai pursuing B.Tech in Computer Science and Engineering
+                            </li>
+                            <li class="text-[15px] text-gray-200">
+                                <span class="text-[#b54769] text-[14px] font-medium block mb-0.5">2024-2025</span>
+                                12th standard at shikshaa Public School,chennai
+                            </li>
+                            <li class="text-[15px] text-gray-200">
+                                <span class="text-[#b54769] text-[14px] font-medium block mb-0.5">2023-2024</span>
+                                11th standard at Shikshaa Public School,chennai
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MY SERVICES SECTION ==================== -->
+    <section id="services" class="py-16 lg:py-20 bg-[#080808]">
+        <div class="w-full max-w-[1280px] mx-auto px-[8%]">
+            <h2 class="text-[42px] sm:text-[56px] font-semibold text-white leading-tight">
+                My Services
+            </h2>
+
+            <!-- 3-Column Responsive Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9 mt-12">
+                <!-- Service 1: Web Design -->
+                <div class="service-card group">
+                    <i class="fa-solid fa-code text-[48px] text-white mb-7 block"></i>
+                    <h3 class="text-[28px] font-medium text-white mb-4">Web Design</h3>
+                    <p class="text-[14px] leading-[1.7] text-gray-200 mb-6">
+                        Crafting modern, responsive, and high-converting websites tailored to your brand identity with clean semantic code and smooth user interactions.
+                    </p>
+                    <a href="#contact" class="inline-block text-[13px] text-white font-medium hover:underline">
+                        Learn more
+                    </a>
+                </div>
+
+                <!-- Service 2: UI/UX Design -->
+                <div class="service-card group">
+                    <i class="fa-solid fa-crop-simple text-[48px] text-white mb-7 block"></i>
+                    <h3 class="text-[28px] font-medium text-white mb-4">UI/UX Design</h3>
+                    <p class="text-[14px] leading-[1.7] text-gray-200 mb-6">
+                        Designing intuitive wireframes, interactive prototypes, and cohesive design systems focused on usability, accessibility, and visual clarity.
+                    </p>
+                    <a href="#contact" class="inline-block text-[13px] text-white font-medium hover:underline">
+                        Learn more
+                    </a>
+                </div>
+
+                <!-- Service 3: App Design -->
+                <div class="service-card group">
+                    <i class="fa-brands fa-app-store text-[48px] text-white mb-7 block"></i>
+                    <h3 class="text-[28px] font-medium text-white mb-4">App Design</h3>
+                    <p class="text-[14px] leading-[1.7] text-gray-200 mb-6">
+                        Building native-feeling iOS and Android mobile app experiences from initial user flows to pixel-perfect interface components ready for launch.
+                    </p>
+                    <a href="#contact" class="inline-block text-[13px] text-white font-medium hover:underline">
+                        Learn more
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. MY WORK (PORTFOLIO) SECTION ==================== -->
+    <section id="portfolio" class="py-16 lg:py-24 bg-[#080808]">
+        <div class="w-full max-w-[1280px] mx-auto px-[8%]">
+            <h2 class="text-[42px] sm:text-[56px] font-semibold text-white leading-tight">
+                My Work
+            </h2>
+
+            <!-- 3-Column Portfolio Grid -->
+            <div id="workGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9 mt-12">
+                <!-- Project 1: Social Media App -->
+                <div class="work-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=85"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x750/262626/ffffff?text=Social+Media+App';"
+                        alt="Social Media App UI Showcase"
+                    >
+                    <div class="work-layer">
+                        <h3 class="font-medium text-[22px] text-white mb-4">Social Media App</h3>
+                        <p class="text-[14px] text-white leading-[1.6]">
+                            The app connects you to the talented people around the world. Download it from play store.
+                        </p>
+                        <button type="button" onclick="openProjectModal('Social Media App', 'A full-featured social networking mobile app designed with real-time feeds, creator stories, and seamless dark-mode navigation.', 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=85')" aria-label="View Social Media App details" class="mt-5 w-[60px] h-[60px] rounded-full bg-white text-[#ff004f] text-[18px] flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Music App -->
+                <div class="work-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=85"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x750/262626/ffffff?text=Music+App';"
+                        alt="Music App UI Showcase"
+                    >
+                    <div class="work-layer">
+                        <h3 class="font-medium text-[22px] text-white mb-4">Music App</h3>
+                        <p class="text-[14px] text-white leading-[1.6]">
+                            The app connects you to the talented people around the world. Download it from play store.
+                        </p>
+                        <button type="button" onclick="openProjectModal('Music App', 'Lossless audio streaming platform featuring spatial sound visualizations, curated mood playlists, and offline listening mode.', 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=85')" aria-label="View Music App details" class="mt-5 w-[60px] h-[60px] rounded-full bg-white text-[#ff004f] text-[18px] flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: Online Shopping App -->
+                <div class="work-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=85"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x750/262626/ffffff?text=Online+Shopping+App';"
+                        alt="Online Shopping App UI Showcase"
+                    >
+                    <div class="work-layer">
+                        <h3 class="font-medium text-[22px] text-white mb-4">Online Shopping App</h3>
+                        <p class="text-[14px] text-white leading-[1.6]">
+                            The app connects you to the talented people around the world. Download it from play store.
+                        </p>
+                        <button type="button" onclick="openProjectModal('Online Shopping App', 'Modern e-commerce mobile experience with instant one-tap checkout, AR product previews, and real-time parcel tracking.', 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85')" aria-label="View Online Shopping App details" class="mt-5 w-[60px] h-[60px] rounded-full bg-white text-[#ff004f] text-[18px] flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </div>
+
+    <!-- ==================== 5. CONTACT ME & FOOTER ==================== -->
+    <section id="contact" class="pt-12 pb-20 bg-[#080808]">
+        <div class="w-full max-w-[1280px] mx-auto px-[8%]">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                <!-- Left Column: Contact Info, Socials, Download CV (35%) -->
+                <div class="w-full md:w-[35%]">
+                    <h2 class="text-[42px] sm:text-[56px] font-semibold text-white leading-tight">
+                        Contact Me
+                    </h2>
+
+                    <p class="mt-7 text-[16px] text-gray-200 flex items-center">
+                        <i class="fa-solid fa-paper-plane text-[#ff004f] text-[22px] mr-4"></i>
+                        <a href="mailto:contact@example.com" class="hover:text-[#ff004f] transition-colors">contact@example.com</a>
+                    </p>
+
+                    <p class="mt-6 text-[16px] text-gray-200 flex items-center">
+                        <i class="fa-solid fa-square-phone text-[#ff004f] text-[24px] mr-4"></i>
+                        <a href="tel:0123456789" class="hover:text-[#ff004f] transition-colors">0123456789</a>
+                    </p>
+
+                    <!-- Social Media Icons -->
+                    <div class="mt-8">
+                        <a href="#contact" aria-label="Facebook" class="social-icon">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                        <a href="#contact" aria-label="Twitter" class="social-icon">
+                            <i class="fa-brands fa-twitter-square"></i>
+                        </a>
+                        <a href="#contact" aria-label="Instagram" class="social-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#contact" aria-label="LinkedIn" class="social-icon">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                    </div>
+
+                    <!-- Solid Crimson "Download CV" Button -->
+                    <div class="mt-9">
+                        <button type="button" onclick="downloadCV()" class="btn-solid">
+                            Download CV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact Form (60%) -->
+                <div class="w-full md:w-[60%]">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="w-full" novalidate>
+                        <input
+                            type="text"
+                            id="userName"
+                            name="Name"
+                            placeholder="Your Name"
+                            required
+                            class="w-full bg-[#262626] text-white placeholder-[#ababab] text-[16px] sm:text-[18px] p-4 my-3 rounded-[6px] border border-transparent focus:border-[#ff004f] focus:outline-none transition-colors"
+                        >
+                        <input
+                            type="email"
+                            id="userEmail"
+                            name="Email"
+                            placeholder="Your Email"
+                            required
+                            class="w-full bg-[#262626] text-white placeholder-[#ababab] text-[16px] sm:text-[18px] p-4 my-3 rounded-[6px] border border-transparent focus:border-[#ff004f] focus:outline-none transition-colors"
+                        >
+                        <textarea
+                            id="userMessage"
+                            name="Message"
+                            rows="6"
+                            placeholder="Your Message"
+                            required
+                            class="w-full bg-[#262626] text-white placeholder-[#ababab] text-[16px] sm:text-[18px] p-4 my-3 rounded-[6px] border border-transparent focus:border-[#ff004f] focus:outline-none transition-colors resize-y"
+                        ></textarea>
+
+                        <button type="submit" class="btn-solid mt-3 px-14 text-[18px]">
+                            Submit
+                        </button>
+                    </form>
+
+                    <!-- Instant Form Submission Feedback Message -->
+                    <span id="formMsg" class="block mt-4 text-[15px] font-medium min-h-[24px]"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full-Width Footer -->
+    <footer class="w-full text-center py-6 bg-[#262626] font-light text-[14px] sm:text-[15px] text-gray-200">
+        <p>Copyright &copy; Murali Krishna . Made with <i class="fa-solid fa-heart text-[#ff004f] mx-1"></i></p>
+    </footer>
+
+    <!-- Project Preview Modal (Custom UI instead of alert/confirm) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="closeProjectModal(event)">
+        <div class="bg-[#1c1c1c] border border-white/10 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+            <div class="relative h-60 w-full bg-[#262626]">
+                <img id="modalImg" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <button type="button" onclick="hideProjectModal()" aria-label="Close preview" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-[#ff004f] flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <span class="text-xs uppercase tracking-wider text-[#ff004f] font-semibold">Case Study Preview</span>
+                <h3 id="modalTitle" class="text-2xl font-semibold text-white mt-1 mb-3">Project Title</h3>
+                <p id="modalDesc" class="text-sm text-gray-300 leading-relaxed mb-6">Project description goes here.</p>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="hideProjectModal()" class="px-5 py-2.5 rounded-lg bg-[#262626] hover:bg-[#333333] text-white text-sm font-medium transition-colors cursor-pointer">
+                        Close
+                    </button>
+                    <a href="#contact" onclick="hideProjectModal()" class="px-5 py-2.5 rounded-lg bg-[#ff004f] hover:bg-[#e00045] text-white text-sm font-medium transition-colors">
+                        Request Similar Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // 1. Mobile Side Drawer Navigation
+        const sideMenu = document.getElementById('sideMenu');
+
+        function openMenu() {
+            sideMenu.classList.add('open');
+        }
+
+        function closeMenu() {
+            sideMenu.classList.remove('open');
+        }
+
+        // 2. About Me Section Interactive Tabs
+        function openTab(tabName, clickedElement) {
+            const tabLinks = document.getElementsByClassName('tab-links');
+            const tabContents = document.getElementsByClassName('tab-contents');
+
+            for (let link of tabLinks) {
+                link.classList.remove('active-link');
+            }
+            for (let content of tabContents) {
+                content.classList.remove('active-tab');
+            }
+
+            clickedElement.classList.add('active-link');
+            const targetTab = document.getElementById(tabName);
+            if (targetTab) {
+                targetTab.classList.add('active-tab');
+            }
+        }
+
+        // 3. Subtle Parallax Scroll Effect on Hero Section
+        const heroText = document.getElementById('heroText');
+        const heroPortrait = document.getElementById('heroPortrait');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY < window.innerHeight && window.innerWidth >= 1024) {
+                if (heroText) {
+                    heroText.style.transform = `translateY(${scrollY * 0.25}px)`;
+                }
+                if (heroPortrait) {
+                    heroPortrait.style.transform = `translateY(${scrollY * 0.15}px)`;
+                }
+            } else {
+                if (heroText) heroText.style.transform = 'translateY(0)';
+                if (heroPortrait) heroPortrait.style.transform = 'translateY(0)';
+            }
+        }, { passive: true });
+
+        // 4. Portfolio "See more" Toggle
+        let isExpanded = false;
+        function toggleMoreWork() {
+            const extraCards = document.querySelectorAll('.extra-project');
+            const seeMoreBtn = document.getElementById('seeMoreBtn');
+            isExpanded = !isExpanded;
+
+            extraCards.forEach(card => {
+                if (isExpanded) {
+                    card.classList.add('visible');
+                } else {
+                    card.classList.remove('visible');
+                }
+            });
+
+            seeMoreBtn.textContent = isExpanded ? 'See less' : 'See more';
+        }
+
+        // 5. Project Preview Modal Controls
+        function openProjectModal(title, description, imageUrl) {
+            const modal = document.getElementById('projectModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = description;
+            document.getElementById('modalImg').src = imageUrl;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeProjectModal(event) {
+            if (event.target.id === 'projectModal') {
+                hideProjectModal();
+            }
+        }
+
+        // 6. Download CV Action (Generates and downloads a clean CV text/HTML resume file)
+        function downloadCV() {
+            const cvContent = [
+                '============================================================',
+                'Murali Krishna - UI/UX DESIGNER & FRONT-END DEVELOPER',
+                'Location: chennai | Email: contact@example.com | Phone: 0123456789',
+                '============================================================',
+                '',
+                'SUMMARY',
+                'Passionate UI/UX Designer and Web/App Developer specializing in',
+                'user-centered digital interfaces, responsive web applications,',
+                'and scalable design systems.',
+                '',
+                'CORE SKILLS',
+                '- UI/UX Design: Designing Web/App interfaces, Wireframing, Prototyping',
+                '- Web Development: HTML5, CSS3, Tailwind CSS, JavaScript, React',
+                '- App Development: Building Android/iOS mobile app interfaces',
+                '',
+                'EDUCATION',
+                '2023-2024 : 11th at Shikshaa Public school,chennai',
+                '2024-2025 : 12th at Shikshaa Public school,chennai',
+                '2025-current : B.Tech in Computer Science and Engineering at SRM Institute of Science and Technology, Chennai',
+                '============================================================'
+            ].join('\n');
+
+            try {
+                const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Murali_Krishna_CV.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                console.error('CV download error:', err);
+            }
+        }
+
+        // 7. Contact Form Validation & Instant Feedback
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('userName');
+            const emailInput = document.getElementById('userEmail');
+            const messageInput = document.getElementById('userMessage');
+            const formMsg = document.getElementById('formMsg');
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const message = messageInput.value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name || !email || !message) {
+                formMsg.style.color = '#ff004f';
+                formMsg.textContent = 'Please fill out all fields before submitting.';
+                return;
+            }
+
+            if (!emailPattern.test(email)) {
+                formMsg.style.color = '#ff004f';
+                formMsg.textContent = 'Please enter a valid email address.';
+                return;
+            }
+
+            formMsg.style.color = '#61b752';
+            formMsg.textContent = 'Message sent successfully!';
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => {
+                formMsg.textContent = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
